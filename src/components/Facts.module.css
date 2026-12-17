@@ -1,0 +1,41 @@
+.facts {
+  display: grid;
+  gap: 62px;
+  padding: 66px var(--gutter) 150px;
+}
+
+.facts h2 {
+  font-size: clamp(27px, 2.23vw, 40px);
+  font-weight: 400;
+  line-height: 1.37;
+  letter-spacing: -0.02em;
+}
+
+.facts p {
+  margin-top: 18px;
+  font-size: clamp(16px, 1.48vw, 26px);
+  line-height: 1.37;
+  letter-spacing: -0.015em;
+}
+
+.link {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: clamp(21px, 2.1vw, 38px);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.4s;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 900px) {
+  .facts {
+    gap: 48px;
+    padding-block: 60px 96px;
+  }
+}

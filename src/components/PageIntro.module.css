@@ -1,0 +1,62 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 72svh;
+  padding: calc(var(--header-h) + 96px) var(--gutter) 96px;
+  text-align: center;
+}
+
+.intro[data-compact] {
+  min-height: 0;
+  padding-bottom: 44px;
+}
+
+/* The design fills the first line here instead of balancing the two. */
+.intro[data-compact] .title {
+  text-wrap: wrap;
+}
+
+.eyebrow {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow[data-caps] {
+  text-transform: uppercase;
+}
+
+.eyebrow span + span::before {
+  content: "/";
+  margin-inline: 0.8em;
+}
+
+.title {
+  max-width: 10.5em;
+  font-size: clamp(46px, 6.6vw, 112px);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.body {
+  width: 100%;
+  margin-top: 56px;
+}
+
+@media (max-width: 900px) {
+  .intro {
+    padding-top: calc(var(--header-h) + 56px);
+  }
+
+  .intro[data-compact] {
+    padding-bottom: 24px;
+  }
+
+  .intro[data-compact] .title {
+    text-wrap: balance;
+  }
+}

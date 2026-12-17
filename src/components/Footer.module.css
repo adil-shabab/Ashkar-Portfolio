@@ -1,0 +1,110 @@
+.footer {
+  padding: var(--gutter);
+}
+
+/* The page lifts off the footer like a curtain, as long as the footer fits on screen. */
+@media (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 2/1) and (min-height: 600px) {
+  .footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 32px 42px 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--black);
+  color: var(--white);
+  font-size: 18px;
+  letter-spacing: -0.025em;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.row nav,
+.contact,
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 50px;
+}
+
+/* Room for a fingertip without moving the text. */
+.row nav a {
+  margin-block: -6px;
+  padding-block: 6px;
+}
+
+.contact {
+  font-size: 19px;
+}
+
+.social {
+  padding-right: 38px;
+  font-size: 16px;
+}
+
+.cta {
+  font-size: 21px;
+}
+
+.name {
+  margin-inline: -42px;
+  font-size: 28.2vw;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.letter,
+.letter span {
+  display: inline-block;
+}
+
+.letter {
+  transform-origin: 0 100%;
+}
+
+/* Stretch from the baseline up. */
+.letter span {
+  transform-origin: 50% 85%;
+}
+
+@media (max-width: 900px) {
+  .card {
+    gap: 22px;
+    padding: 26px 16px 0;
+    font-size: 16px;
+  }
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .row nav,
+  .social {
+    gap: 8px 26px;
+  }
+  .contact {
+    flex-direction: column;
+    font-size: 17px;
+  }
+  .cta {
+    font-size: 19px;
+  }
+  .name {
+    margin-inline: -16px;
+  }
+}

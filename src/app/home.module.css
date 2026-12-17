@@ -1,0 +1,13 @@
+/* Everything after the hero rides up over its last screen. */
+.sheet {
+  position: relative;
+  z-index: 2;
+  background: var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet {
+    margin-top: -100svh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+}

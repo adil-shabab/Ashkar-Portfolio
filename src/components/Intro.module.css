@@ -1,0 +1,58 @@
+/* Shown only while <html data-intro> is set by the inline script in the layout. */
+.intro {
+  --unit: 4; /* px per logo grid unit */
+  --r: 0; /* dot size, as a multiple of its size in the logo */
+  --shift: 1; /* 1 = dot sits in the logo, 0 = dot sits at screen centre */
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: none;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--paper);
+}
+
+:global(html[data-intro]) .intro {
+  display: block;
+  /* If scripts fail, uncover the page anyway. */
+  animation: giveup 0s 6s forwards;
+}
+
+.mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(32px * var(--unit));
+  height: calc(34px * var(--unit));
+  overflow: visible;
+  visibility: hidden; /* GSAP shows it once the first frame is set up */
+  transform: translate(-50%, -50%);
+}
+
+.mark path {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+}
+
+.dot {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  clip-path: circle(
+    calc(7.5px * var(--unit) * var(--r)) at
+      calc(50% - 8.5px * var(--unit) * var(--shift))
+      calc(50% - 0.5px * var(--unit) * var(--shift))
+  );
+}
+
+@media (max-width: 900px) {
+  .intro {
+    --unit: 3;
+  }
+}
+
+@keyframes giveup {
+  to {
+    visibility: hidden;
+  }
+}

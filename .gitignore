@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# browser test output
+.playwright-mcp/
+
+# large files from the designer
+*.zip
+
+# full-page pictures of the Figma design (89 MB)
+/design/screens/

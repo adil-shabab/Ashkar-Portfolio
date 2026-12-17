@@ -1,0 +1,215 @@
+/* The track is taller than the screen; the stage sticks inside it while scroll drives the scene.
+   Its last 100svh is overlapped by the next section, which slides up over the stage. */
+.track {
+  position: relative;
+}
+
+.stage {
+  --hello: min(17.1vw, 31svh);
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    height: 340svh;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* Back to front: Hello, portrait, then the small text. */
+.hello {
+  position: absolute;
+  z-index: 1;
+  top: 41.6%;
+  left: 95px;
+  font-size: var(--hello);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  transform-origin: 0 50%;
+}
+
+.word {
+  position: relative;
+  display: flex;
+  white-space: pre;
+}
+
+.letter {
+  display: block;
+}
+
+/* Clips top and bottom only, so neighbouring letters are never cut at the sides. */
+.mask {
+  display: block;
+  clip-path: inset(0 -1em);
+}
+
+.mask > span {
+  display: block;
+}
+
+.person {
+  position: absolute;
+  z-index: 2;
+  bottom: -1%;
+  left: 43.25%;
+  width: min(54.15vw, 84svh);
+  transform-origin: 57.8% 100%;
+}
+
+.person img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stats,
+.lead,
+.scroll,
+.rail {
+  position: absolute;
+  z-index: 3;
+  letter-spacing: -0.02em;
+}
+
+.stats {
+  top: 23%;
+  left: 95px;
+  display: flex;
+  gap: 50px;
+}
+
+.stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+
+.stats dd {
+  font-size: clamp(38px, 3.4vw, 60px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.stats dt {
+  color: #4c4c4c;
+  font-size: 17px;
+}
+
+.lead {
+  top: calc(41.6% + var(--hello) * 1.03);
+  left: 95px;
+  font-size: 20px;
+}
+
+.lead span,
+.scroll span {
+  display: inline-block;
+}
+
+.scroll {
+  bottom: 30px;
+  left: 95px;
+  padding-block: 4px;
+  font-size: 17px;
+}
+
+.scroll b {
+  display: inline-block;
+  font-weight: 400;
+  animation: nudge 2.2s var(--ease-in-out) infinite;
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.rail {
+  top: 23%;
+  bottom: 34px;
+  left: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 22px;
+  color: #6e6e6e;
+  font-size: 17px;
+}
+
+.rail span {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+.rail i {
+  flex: 1;
+  width: 1px;
+  background: #b5b5b5;
+  transform-origin: top;
+}
+
+@media (max-width: 900px) {
+  .stage {
+    --hello: min(40vw, 24svh);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .track {
+      height: 300svh;
+    }
+  }
+
+  .rail {
+    display: none;
+  }
+
+  .stats,
+  .hello,
+  .lead {
+    left: var(--gutter);
+  }
+
+  .stats {
+    top: 13%;
+    gap: 64px;
+  }
+
+  .stats dt {
+    font-size: 15px;
+  }
+
+  .hello {
+    top: 25%;
+  }
+
+  .lead {
+    top: calc(25% + var(--hello) * 1.03);
+    font-size: clamp(14px, 4.2vw, 17px);
+    white-space: nowrap;
+  }
+
+  .scroll {
+    top: calc(25% + var(--hello) * 1.03 + 34px);
+    bottom: auto;
+    left: var(--gutter);
+    font-size: 15px;
+  }
+
+  .person {
+    left: 50%;
+    width: min(108vw, 55svh);
+    margin-left: calc(min(108vw, 55svh) / -2);
+  }
+}

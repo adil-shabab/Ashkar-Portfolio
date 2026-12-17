@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Askar K portfolio
 
-## Getting Started
+Portfolio website for Askar K, brand designer and art director. Built with Next.js, GSAP and Lenis.
 
-First, run the development server:
+## Run it on your computer
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000. To try the final, faster version: `npm run build`, then `npm run start`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where to change things
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | File |
+| --- | --- |
+| Name, phone, email, Behance and Instagram links | `src/lib/site.ts` |
+| Projects | `src/lib/projects.ts`, photos in `public/images/projects` |
+| Services | `src/lib/services.ts` |
+| Articles | `src/lib/posts.ts` |
+| Jobs on the timeline | `src/lib/experience.ts` |
+| Privacy text | `src/app/privacy/page.tsx` |
+| Link preview pictures (1200 x 630) | `src/app/opengraph-image.jpg`, `public/images/share` |
 
-## Learn More
+The name also appears as a picture inside `src/app/opengraph-image.jpg`: replace it if the spelling changes.
 
-To learn more about Next.js, take a look at the following resources:
+## Put it online
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push this repository to GitHub.
+2. On vercel.com choose "Add New Project" and pick the repository. No settings need changing.
+3. Add the domain in the project's settings, then redeploy once so links and the sitemap use it.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+On another host, set `NEXT_PUBLIC_SITE_URL` to the full address before building.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+How every animation works, and why, is in `docs/PLAN.md`.

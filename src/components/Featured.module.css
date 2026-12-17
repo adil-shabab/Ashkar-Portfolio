@@ -1,0 +1,160 @@
+.track {
+  position: relative;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: 40px;
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    height: 440svh;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-block: 0;
+  }
+}
+
+.floor {
+  width: 100%;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* The two cards bleed off both edges, as in the design. */
+.row {
+  display: flex;
+  align-self: flex-start;
+  gap: 2.08vw;
+  width: 106.4vw;
+  margin-left: -0.89vw;
+}
+
+.card {
+  flex: 1;
+}
+
+.photo {
+  position: relative;
+  height: min(39.1vw, 100svh - 230px);
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.photo img,
+.picture img {
+  object-fit: cover;
+}
+
+.caption {
+  margin-top: 20px;
+  padding-left: 20px;
+  overflow: clip;
+  font-size: clamp(20px, 1.78vw, 34px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.caption span {
+  display: block;
+}
+
+.more {
+  margin-top: 38px;
+  /* Room for the underline inside the clip. */
+  margin-bottom: -6px;
+  padding-bottom: 6px;
+  overflow: clip;
+  font-size: 19px;
+}
+
+/* The rolled-up photos ----------------------------------------------------- */
+.view {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.roll {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.slice {
+  position: absolute;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.front,
+.back,
+.shade {
+  position: absolute;
+  inset: 0;
+}
+
+.front,
+.back {
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+/* The inside of the roll is plain paper. */
+.back {
+  background: #e9e7e3;
+  transform: rotateY(180deg);
+}
+
+.picture {
+  position: absolute;
+}
+
+.shade {
+  background: #000;
+  opacity: 0;
+}
+
+@media (max-width: 900px) {
+  .row {
+    flex-direction: column;
+    gap: clamp(16px, 3svh, 32px);
+    width: 100%;
+    margin-left: 0;
+    padding-inline: var(--gutter);
+  }
+
+  .card {
+    flex: none;
+  }
+
+  .photo {
+    height: min(74.8vw, 31svh);
+  }
+
+  .caption {
+    margin-top: clamp(8px, 1.6svh, 16px);
+    padding-left: 0;
+    font-size: 20px;
+  }
+
+  .more {
+    margin-top: clamp(16px, 3svh, 32px);
+    font-size: 17px;
+  }
+}

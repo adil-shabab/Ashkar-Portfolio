@@ -1,0 +1,8 @@
+.lead {
+  max-width: 24em;
+  margin: 0 auto 64px;
+  color: #4c4c4c;
+  font-size: clamp(20px, 2.25vw, 38px);
+  line-height: 1.36;
+  letter-spacing: -0.02em;
+}

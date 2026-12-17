@@ -1,0 +1,216 @@
+/* Follows the 1348px design: cover 1316 × 746, text column at 526, detail 866 × 749. */
+.header {
+  padding: calc(var(--header-h) + 94px) var(--gutter) 72px;
+  text-align: center;
+}
+
+.labels {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.labels span + span::before {
+  content: "/";
+  margin-inline: 1.1em;
+}
+
+.title {
+  font-size: clamp(44px, 6.6vw, 112px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.cover,
+.detail,
+.nextPhoto {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+}
+
+.coverStage {
+  padding-inline: var(--gutter);
+}
+
+.cover {
+  aspect-ratio: 1316 / 746;
+}
+
+.sheet {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--paper);
+}
+
+.detailTrack {
+  --w: min(64.3vw, 88svh * 866 / 749);
+  --h: calc(var(--w) * 749 / 866);
+}
+
+.detail {
+  width: var(--w);
+  height: var(--h);
+  margin-inline: auto;
+}
+
+.text {
+  display: grid;
+  grid-template-columns: 510fr 806fr;
+  padding: 112px var(--gutter) 88px;
+}
+
+.text h2 {
+  font-size: clamp(32px, 3.3vw, 60px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.text p {
+  max-width: 25.2em;
+  font-size: clamp(24px, 2.4vw, 44px);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+}
+
+.next {
+  display: block;
+  margin: 0 var(--gutter) 110px;
+}
+
+.nextRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 12px 14px 0;
+  border-top: 1px solid var(--line);
+  font-size: clamp(24px, 3.1vw, 56px);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+/* Only part of the moving version; the still page keeps the plain row. */
+.nextPhoto {
+  display: none;
+  height: var(--h);
+  margin-top: 16px;
+}
+
+.next svg {
+  width: 0.5em;
+  height: 0.5em;
+  transition: transform 0.6s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .next:hover svg {
+    transform: translate(6px, -6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .coverStage {
+    --h: calc((100vw - 2 * var(--gutter)) * 746 / 1316);
+    position: sticky;
+    top: min((100svh - var(--h)) / 2, 96px);
+  }
+
+  .detailTrack {
+    height: calc(var(--h) + var(--hold, 110svh));
+  }
+
+  .detail {
+    position: sticky;
+    top: calc((100svh - var(--h)) / 2);
+  }
+
+  .nextTrack {
+    --h: min((100vw - 2 * var(--gutter)) * 746 / 1316, 74svh);
+  }
+
+  /* Scroll room. A real box, because sticky ignores padding. */
+  .nextTrack::after {
+    content: "";
+    display: block;
+    height: 80svh;
+  }
+
+  /* The row and its photo stay in view together while the photo opens. */
+  .next {
+    position: sticky;
+    top: calc((100svh - var(--h) - 90px) / 2);
+    margin-bottom: 24px;
+  }
+
+  .nextPhoto {
+    display: block;
+  }
+}
+
+@media (max-width: 900px) {
+  .header {
+    padding: calc(var(--header-h) + 48px) var(--gutter) 52px;
+  }
+
+  .labels {
+    font-size: 16px;
+  }
+
+  .cover {
+    aspect-ratio: 358 / 295;
+  }
+
+  .coverStage {
+    --h: calc((100vw - 2 * var(--gutter)) * 295 / 358);
+  }
+
+  .detailTrack {
+    --w: min(100vw - 2 * var(--gutter), 88svh * 358 / 334);
+    --h: calc(var(--w) * 334 / 358);
+    --hold: 80svh;
+  }
+
+  .nextTrack {
+    --h: min((100vw - 2 * var(--gutter)) * 295 / 358, 74svh);
+  }
+
+  .text {
+    display: block;
+    padding-block: 62px 48px;
+  }
+
+  .text h2 {
+    margin-bottom: 34px;
+    font-size: 29px;
+  }
+
+  .text p {
+    font-size: 21px;
+    line-height: 1.38;
+  }
+
+  .next {
+    margin-bottom: 72px;
+  }
+}

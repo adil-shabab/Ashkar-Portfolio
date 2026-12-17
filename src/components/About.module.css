@@ -1,0 +1,163 @@
+/* Columns follow the 1348px design: left 470, photo 404, gap 47, notes 395. */
+.about {
+  display: grid;
+  grid-template-columns: 470fr 404fr 47fr 395fr;
+  padding: 150px var(--gutter) 24px;
+  overflow: clip;
+}
+
+.title {
+  font-size: clamp(34px, 3.5vw, 64px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+}
+
+.statement {
+  grid-column: 2 / -1;
+  max-width: 17.5em;
+  margin-bottom: clamp(56px, 6vw, 110px);
+  font-size: clamp(28px, 3vw, 56px);
+  line-height: 1.13;
+  letter-spacing: -0.01em;
+}
+
+.side {
+  grid-column: 1;
+  align-self: end;
+  padding-bottom: 18%;
+}
+
+.arrow {
+  display: block;
+  width: clamp(84px, 7.7vw, 140px);
+  height: auto;
+  margin: 0 0 clamp(24px, 3vw, 56px) 41.5%;
+  overflow: visible;
+}
+
+.arrow path {
+  stroke-dasharray: 1;
+}
+
+.total {
+  font-size: clamp(48px, 4.6vw, 86px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.digits {
+  display: flex;
+}
+
+/* Clips the column top and bottom, leaving room for glyph edges at the sides. */
+.digit {
+  display: block;
+  clip-path: inset(0 -0.1em);
+}
+
+.strip {
+  position: relative;
+  display: block;
+}
+
+/* Earlier digits wait above the final one, which stays in the text flow. */
+.before {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.totalLabel {
+  margin-top: 14px;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.figure {
+  grid-column: 2;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 404 / 480;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+/* Taller than the frame so the drift never shows an edge. */
+.drift {
+  position: absolute;
+  inset: -8% 0;
+}
+
+.drift img {
+  object-fit: cover;
+}
+
+.notes {
+  grid-column: 4;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 5.4vw, 100px);
+  max-width: 440px;
+  font-size: clamp(18px, 1.5vw, 24px);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.star {
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin: 8px 0 28px;
+}
+
+@media (max-width: 900px) {
+  .about {
+    grid-template-columns: 1fr;
+    padding-block: 88px 24px;
+  }
+
+  .title {
+    margin-bottom: 28px;
+  }
+
+  .statement,
+  .figure,
+  .notes {
+    grid-column: 1;
+  }
+
+  .statement {
+    margin-bottom: 40px;
+  }
+
+  .side {
+    display: none;
+  }
+
+  .frame {
+    aspect-ratio: 358 / 381;
+  }
+
+  .notes {
+    gap: 44px;
+    max-width: 30em;
+    margin-top: 32px;
+    font-size: 19px;
+  }
+
+  .star {
+    margin-bottom: 22px;
+  }
+}
